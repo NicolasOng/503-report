@@ -1,6 +1,14 @@
 # Learning Robotics with Duckiebots
 I took a course that taught robotics with hands-on experience using the Duckiebot platform. This is a summary of what I learned in that course.
 
+Useful Resources:
+
+- [CMPUT 503 code repo](https://github.com/NicolasOng/CMPUT503) — all the code our group wrote over the semester
+- [Grad report](https://github.com/NicolasOng/503-grad-report/blob/main/index.md) — my graduate project for the course
+- [Martin's reports](https://sites.google.com/ualberta.ca/cmput503-mamclare/exercises/exercise-2) — Martin's site for the course, where we hosted our reports
+- [Truong's reports](https://truonggiangpham-1.github.io/412-projects/) — unsubmitted reports from the other member of our group
+- [My reports](https://sites.google.com/ualberta.ca/nicolasong-cmput503/) — where I posted my reports. Only exercise 1 since Martin's reports were the official ones
+
 ## Setup
 To use the Duckiebot platform:
 - I installed Ubuntu, Python, Docker, and the Duckietown Shell
