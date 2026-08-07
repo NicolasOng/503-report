@@ -61,27 +61,34 @@ To estimate these we define:
 - $\dot{\phi}_r$ / $\dot{\phi}_l$ : the distance the right/left wheel turned in radians. Measurement from the wheel encoders.
 
 Then use the following formula:
-$$
+
+```math
 \begin{bmatrix}
 \dot{x}\\
 \dot{y}\\
-\dot\theta\\
+\dot{\theta}
 \end{bmatrix}
 =
 \begin{bmatrix}
 \frac{r_r\dot\phi_r}{2}+\frac{r_l\dot\phi_l}{2}\\
 0\\
-\frac{r_r\dot\phi_r}{2l_r}-\frac{r_l\dot\phi_l}{2l_l}\\
+\frac{r_r\dot\phi_r}{2l_r}-\frac{r_l\dot\phi_l}{2l_l}
 \end{bmatrix}
-$$
+```
+
 Note that we don't calculate $\dot{y}$ because differential drive robots can't move sideways.
 
 With the change in $x$ and $\theta$, we can then estimate the change in robot's position:
-$\theta_{t+1}​=\theta_t​+\dot\theta*\Delta t$
-$x_{t+1}​ = x_t​ + \dot{x} * \Delta t * \cos(\theta_t​)$
-$y_{t+1}​ = y_t​ + \dot{x} * \Delta t * \sin(\theta_t​)$
 
-To get $\dot{\phi}$, we use $\dot{\phi}=2\pi\frac{ticks}{total}$.
+```math
+\begin{aligned}
+\theta_{t+1} &= \theta_t + \dot{\theta} \cdot \Delta t\\
+x_{t+1} &= x_t + \dot{x} \cdot \Delta t \cdot \cos(\theta_t)\\
+y_{t+1} &= y_t + \dot{x} \cdot \Delta t \cdot \sin(\theta_t)
+\end{aligned}
+```
+
+To get $\dot{\phi}$, we use $\dot{\phi} = 2\pi\frac{\text{ticks}}{\text{total}}$.
 #### The Implementation Details
 To implement this in the Duckiebot, we create a new node `odometry`. 
 
@@ -133,9 +140,11 @@ Each of these components have gains that need to be tuned (Kp, Ki, Kd).
 For example, we could paint a red dot on the wall in front of our Duckiebot. We set the PID controllers to "target" having the red dot in the center of the Duckiebot's camera. Every frame, the controllers measure the error - how far the red dot is from the center of the camera. It then uses this error to decide how to turn. For example, if the red dot is to the left of the center, the controller can turn the bot left towards the red dot. In this way, we can get the robot moving in a straight line.
 
 More formally, PID controllers use the following equation to decide its actions:
-$$
+
+```math
 u(t) = K_p e(t) + K_i \int_0^t e(\tau)\, d\tau + K_d \frac{d}{dt} e(t)
-$$
+```
+
 In our project, rather than following a red dot, we use controllers to perform lane following. To do this, we need to use computer vision.
 
 ### PID + Odometry
